@@ -92,7 +92,12 @@ bash scripts/run_all.sh
 
 ## 6. GitHub 协作留痕
 
-**一键建仓 + 推送 + 建 5 个 Issue**（需 PAT，见下方权限说明）：
+**已建仓并推送**：<https://github.com/Derrick-WD/nba-news-triage>（公开，默认分支 `main`）。
+
+- 真实 Issue：`#1` 数据采集与防泄漏、`#2` 阶梯对照与阈值、`#3` 分组审计与错例归因、`#4` 20 条盲测、`#5` 答辩后修订（留空模板）。
+- 已合并 PR（描述均含 `Closes #N` 与单人组自我复查）：`#6` `feature/data-clean-and-split` → <https://github.com/Derrick-WD/nba-news-triage/pull/6>、`#7` `feature/ladder-model` → <https://github.com/Derrick-WD/nba-news-triage/pull/7>、`#8` `feature/audit-and-errors` → <https://github.com/Derrick-WD/nba-news-triage/pull/8>、`#9` `feature/blind-test` → <https://github.com/Derrick-WD/nba-news-triage/pull/9>。
+
+如需在自己账号重建仓库，可用以下一键脚本（需 PAT，见下方权限说明）：
 
 ```bash
 export GITHUB_TOKEN="<你的 PAT>"
