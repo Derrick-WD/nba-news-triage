@@ -1,0 +1,13 @@
+﻿article_id,headline,published_date,byline_type,content_type,label,prob_full,prob_context,prob_text,pred_full,outcome,len_bucket,is_weekend
+50914629,Feds: Damon Jones sought to replace Chauncey Billups as 'face' of poker scheme,2026-12-30,named_reporter,headlinenews,0,0.6663,0.8847,0.239,1,FP,长(>70),False
+50911368,"Sources: Warriors land Anthony Davis, ship Draymond Green to Wizards",2026-12-30,named_reporter,headlinenews,0,0.6407,0.8741,0.2051,1,FP,中(46-70),False
+50895377,Jenkins: Terminating Gary Trent Jr.'s contract was 'best decision' for Bucks,2026-12-28,AP,headlinenews,0,0.5879,0.8048,0.3365,1,FP,长(>70),False
+50819571,"The seven most intriguing NBA players ahead of trade deadline, 2027 playoffs",2026-12-21,named_reporter,story,1,0.5206,0.3942,0.8454,0,FN,长(>70),False
+43671482,Anthony Davis-Draymond Green trade leads list of surprising NBA deals,2026-12-29,ESPN_staff,story,1,0.4768,0.4733,0.545,0,FN,中(46-70),False
+50859833,Why Philly embraced LeBron -- and how it compares to L.A.,2026-12-23,named_reporter,story,1,0.4745,0.5461,0.4068,0,FN,中(46-70),False
+39612477,Knicks-Spurs and the most memorable regular-season NBA Finals rematches,2026-12-25,ESPN_staff,story,1,0.4733,0.2792,0.7099,0,FN,长(>70),False
+50844076,The biggest lesson from the Bucks' Gary Trent Jr. salary cap scandal,2026-12-21,named_reporter,story,1,0.2895,0.5111,0.2888,0,FN,中(46-70),False
+50911857,"Anthony Davis, Draymond Green blockbuster trade shocks the sports world",2026-12-30,named_reporter,story,1,0.2119,0.1859,0.4393,0,FN,长(>70),False
+50879890,Luka Claus returns as Doncic surprises Lakers' arena staff with Christmas gift,2026-12-25,named_reporter,story,1,0.1812,0.1516,0.3259,0,FN,长(>70),False
+50733807,What Karl-Anthony Towns' past can tell us about his Knicks future,2026-12-25,named_reporter,story,1,0.1373,0.1554,0.2846,0,FN,中(46-70),False
+50896392,Jarrett Allen turns back the clock with Chuck Taylor All Stars,2026-12-28,named_reporter,story,1,0.1132,0.1338,0.375,0,FN,中(46-70),False

@@ -1,0 +1,25 @@
+﻿article_id,headline,content_type,label,prob_full,outcome,split
+50819571,"The seven most intriguing NBA players ahead of trade deadline, 2027 playoffs",story,1,0.5206,FN,test
+50844076,The biggest lesson from the Bucks' Gary Trent Jr. salary cap scandal,story,1,0.2895,FN,test
+50859833,Why Philly embraced LeBron -- and how it compares to L.A.,story,1,0.4745,FN,test
+39612477,Knicks-Spurs and the most memorable regular-season NBA Finals rematches,story,1,0.4733,FN,test
+50733807,What Karl-Anthony Towns' past can tell us about his Knicks future,story,1,0.1373,FN,test
+50879890,Luka Claus returns as Doncic surprises Lakers' arena staff with Christmas gift,story,1,0.1812,FN,test
+50895377,Jenkins: Terminating Gary Trent Jr.'s contract was 'best decision' for Bucks,headlinenews,0,0.5879,FP,test
+50896392,Jarrett Allen turns back the clock with Chuck Taylor All Stars,story,1,0.1132,FN,test
+43671482,Anthony Davis-Draymond Green trade leads list of surprising NBA deals,story,1,0.4768,FN,test
+50911368,"Sources: Warriors land Anthony Davis, ship Draymond Green to Wizards",headlinenews,0,0.6407,FP,test
+50911857,"Anthony Davis, Draymond Green blockbuster trade shocks the sports world",story,1,0.2119,FN,test
+50914629,Feds: Damon Jones sought to replace Chauncey Billups as 'face' of poker scheme,headlinenews,0,0.6663,FP,test
+46608383,Everything to know about upcoming NBA rookie contract extension decisions,story,1,0.1971,FN,train_oof
+46736496,"Bickerstaff: Gambling issues 'scary' for NBA players, coaches",headlinenews,0,0.9621,FP,train_oof
+47229222,Terry Rozier investigation shines spotlight on NBA trade protocols,story,1,0.4908,FN,train_oof
+47456708,NCAA's Charlie Baker: Players with NBA contracts not eligible,headlinenews,0,0.9592,FP,train_oof
+47786399,"NBA execs: Kansas' Peterson, BYU's Dybantsa top draft prospects",headlinenews,0,0.948,FP,train_oof
+48021687,Possible NBA Finals previews headline bumper slate on Disney+ in the Philippines,story,1,0.1329,FN,train_oof
+48288669,Mexican prospect Karim Lopez declares for NBA draft,headlinenews,0,0.6369,FP,train_oof
+48414627,"What NBA players, coaches and execs are saying about tanking",story,1,0.5088,FN,train_oof
+48689173,Clippers poke fun at Pacers ahead of 2026 NBA draft lottery,story,1,0.5212,FN,train_oof
+48775841,Veteran NBA coach David Fizdale aims to get Nigeria a medal at 2028 Olympics in LA,story,1,0.1199,FN,train_oof
+48886245,The pros and cons of the new NBA draft lottery reform,story,1,0.2505,FN,train_oof
+49154429,Players of Nigerian origin set for deepest NBA Draft Class ever,story,1,0.3417,FN,train_oof

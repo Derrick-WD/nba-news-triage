@@ -1,0 +1,40 @@
+{
+  "total_valid": 759,
+  "dropped": {
+    "non_nba_or_other_league": 82,
+    "dup_title": 2
+  },
+  "train": 570,
+  "train_pos": 168,
+  "test": 189,
+  "test_pos": 40,
+  "cutoff": "2026-12-20",
+  "content_type_dist": {
+    "story": 208,
+    "headlinenews": 181,
+    "recap": 264,
+    "preview": 106
+  },
+  "train_type_dist": {
+    "story": 168,
+    "headlinenews": 128,
+    "recap": 201,
+    "preview": 73
+  },
+  "test_type_dist": {
+    "story": 40,
+    "headlinenews": 53,
+    "recap": 63,
+    "preview": 33
+  },
+  "byline_dist": {
+    "named_reporter": 279,
+    "ESPN_staff": 50,
+    "AP": 270,
+    "NBA_Insiders": 32,
+    "ESPN_news_services": 23,
+    "DataSkrive": 105
+  },
+  "date_min": "2025-07-22",
+  "date_max": "2026-12-30"
+}

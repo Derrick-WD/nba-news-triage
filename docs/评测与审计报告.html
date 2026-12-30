@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 16mm 14mm 16mm 14mm; @bottom-center { content: counter(page) " / " counter(pages); font-size: 9pt; color: #888; } }
+* { box-sizing: border-box; }
+body { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size: 10.5pt; color: #1a1d24; line-height: 1.65; }
+h1 { font-size: 22pt; margin: 0 0 4px; color: #14213d; }
+h2 { font-size: 14pt; margin: 22px 0 8px; border-left: 5px solid #c8102e; padding-left: 9px; color: #14213d; }
+h3 { font-size: 11.5pt; margin: 12px 0 5px; }
+p, li { margin: 4px 0; }
+.sub { color: #5b6475; font-size: 9.5pt; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 10px; font-size: 8.6pt; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+h2 { page-break-after: avoid; }
+th, td { border: 1px solid #d9dde5; padding: 4px 5px; text-align: left; vertical-align: top; }
+th { background: #f1f3f8; font-weight: 700; }
+.kpis { display: flex; gap: 8px; margin: 10px 0; }
+.kpi { flex: 1; border: 1px solid #d9dde5; border-radius: 6px; padding: 8px; text-align: center; }
+.kpi b { display: block; font-size: 17pt; color: #1d428a; }
+.kpi span { font-size: 8pt; color: #5b6475; }
+.box { border-radius: 6px; padding: 8px 10px; margin: 8px 0; font-size: 9.5pt; }
+.ok { background: #eef7f0; border: 1px solid #bfe0c7; }
+.warn { background: #fff6e8; border: 1px solid #f0d3a2; }
+.note { background: #f6f7fa; border: 1px dashed #cbd1dc; padding: 8px 10px; font-size: 9.3pt; margin: 8px 0; }
+.bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 9pt; }
+.bar span.l { width: 210px; }
+.bar .tr { flex: 1; background: #eef0f5; height: 12px; border-radius: 3px; overflow: hidden; }
+.bar .fi { height: 100%; background: #1d428a; }
+.bar span.v { width: 48px; text-align: right; font-weight: 700; }
+code { background: #f1f3f8; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+.small { font-size: 8.8pt; color: #5b6475; }
+</style></head><body>
+
+<h1>NBA 新闻线索分诊分类器 · 评测与审计报告</h1>
+<p class="sub">组号：<b>[填写组号]</b>　成员：<b>[填写姓名/学号]</b>（单人独立完成）　日期：2026-12-30　课程：《大数据与人工智能》分类器建模与评测</p>
+
+<div class="kpis">
+  <div class="kpi"><b>759</b><span>有效样本（训练 570 / 测试 189）</span></div>
+  <div class="kpi"><b>0.899</b><span>最终方案 Macro-F1（测试集）</span></div>
+  <div class="kpi"><b>0.441</b><span>最笨基线 Macro-F1</span></div>
+  <div class="kpi"><b>0.58</b><span>上线阈值（OOF Macro-F1 最优）</span></div>
+  <div class="kpi"><b>3 : 9</b><span>测试集 FP : FN（189 条）</span></div>
+</div>
+
+<h2>一、岗位、任务与分析单元</h2>
+<p><b>对标岗位：</b>体育资讯平台 NBA 频道「新闻编辑 / 内容运营」（招聘启事来源：[填写你引用的招聘链接或岗位截图]，岗位职责关键词：NBA 新闻线索筛选、快讯编发、深度选题策划）。</p>
+<p><b>要辅助的决定：</b>线索到达编辑台时，判断这条线索应<b>派记者做深度稿 / 重点报道</b>，还是走<b>快讯 / 赛前前瞻 / 赛后战报</b>的常规流程。输出是给编辑的概率提示，不自动删稿、不自动派稿。</p>
+<p><b>分析单元：</b>1 篇 ESPN NBA 新闻条目（标题 + 发布时间 + 署名 + 稿件类型）。<b>标签：</b>1 = 重点线索（ESPN 稿件类型 <code>story</code>），0 = 常规流程（<code>headlinenews / preview / recap</code>）。</p>
+
+<h2>二、数据卡摘要（DATA_CARD）</h2>
+<table><tbody>
+<tr><td style="width:22%"><b>来源</b></td><td>ESPN 公开搜索接口，24 组 NBA 检索词，仅保留 ESPN 站内 NBA 栏目图文条目（非公开/付费数据 0 条）</td></tr>
+<tr><td><b>时间窗</b></td><td>内容发布 2025-07-22 至 2026-12-30；采集于 2026-12-30</td></tr>
+<tr><td><b>清洗漏斗</b></td><td>原始 843 → 剔除非 NBA/其他联盟 82、重复标题 2 → 有效 <b>759</b>（正例 208，27.4%；负例 551）</td></tr>
+<tr><td><b>抽检</b></td><td>随机种子 42 抽 30 条：标题非空 30/30、日期有效 30/30、URL ∈ ESPN <code>/nba/</code> 28/30（另 2 条跨栏目，经 NBA 实体词核验保留）</td></tr>
+<tr><td><b>脱敏</b></td><td>署名仅保留类型（AP / DataSkrive / ESPN_staff / NBA_Insiders / ESPN_news_services / named_reporter），不保留记者姓名</td></tr>
+<tr><td><b>观察窗说明</b></td><td>标签为编辑发稿类型，不使用传播量，因此不需要相对中位数倍率与传播观察窗；未使用任何点赞/评论/转发数据</td></tr>
+</tbody></table>
+
+<h3>字段与获取时间点（防目标泄漏核查）</h3>
+<table><thead><tr><th>字段</th><th>角色</th><th>含义</th><th>获取时间点</th></tr></thead><tbody>
+<tr><td>headline / headline_chars / headline_words / has_number / has_question / has_colon</td><td>X 特征</td><td>标题文本与形式特征</td><td>发布前（线索到达时）</td></tr>
+<tr><td>published_hour / weekday</td><td>X 特征</td><td>发布时段、星期</td><td>发布前（排期已知）</td></tr>
+<tr><td>byline_type</td><td>仅审计分组</td><td>署名来源</td><td>成稿后，不入模</td></tr>
+<tr><td>content_type / label</td><td>y 标签（禁入 X）</td><td>稿件类型 / 是否重点线索</td><td>发布后（编辑决定）</td></tr>
+</tbody></table>
+
+<h2>三、切分与防泄漏</h2>
+<ul>
+<li><b>按时间切分：</b>≤ 2026-12-20 为训练/开发集（570 条，正例 168）；&gt; 2026-12-20 为锁死测试集（189 条，正例 40）。</li>
+<li><b>去重：</b>article_id + 标题规范化（小写去标点）完全相同去重；近重复未见跨集合。</li>
+<li><b>预处理隔离：</b>TF-IDF 词表与标准化只在训练折拟合（Pipeline）；5 折 CV 每折重新拟合。</li>
+<li><b>测试集只评一次：</b>阈值在训练集 OOF 上选定（0.58），未在测试集上挑分。</li>
+<li><b>成稿后信息隔离：</b>署名、编辑 topic、contributors 均不入模；署名只用于分组审计。</li>
+</ul>
+
+<h2>四、三档阶梯对照（同一锁死测试集，189 条）</h2>
+<table class=""><thead><tr><th>方案档位</th><th>阈值</th><th>Precision</th><th>Recall</th><th>Macro-F1（测试）</th><th>CV 均值</th><th>CV 标准差</th><th>TN</th><th>FP</th><th>FN</th><th>TP</th></tr></thead><tbody><tr><td>最笨基线（多数类）</td><td>0.5</td><td>0.0</td><td>0.0</td><td>0.4408</td><td>0.4136</td><td>0.0015</td><td>149</td><td>0</td><td>40</td><td>0</td></tr><tr><td>仅上下文基线</td><td>0.53</td><td>0.8205</td><td>0.8</td><td>0.88</td><td>0.8717</td><td>0.0421</td><td>142</td><td>7</td><td>8</td><td>32</td></tr><tr><td>纯文本（消融）</td><td>0.54</td><td>0.8966</td><td>0.65</td><td>0.8493</td><td>0.9143</td><td>0.0223</td><td>146</td><td>3</td><td>14</td><td>26</td></tr><tr><td>上下文 + 文本（最终方案）</td><td>0.58</td><td>0.9118</td><td>0.775</td><td>0.8992</td><td>0.8954</td><td>0.026</td><td>146</td><td>3</td><td>9</td><td>31</td></tr></tbody></table>
+<p class="small">注：Macro-F1 为二分类两类 F1 的均值；CV 为训练集内 5 折（StratifiedKFold, shuffle, seed=42）均值 ± 标准差。</p>
+<div>
+  <div class="bar"><span class="l">最笨基线（多数类）</span><div class="tr"><div class="fi" style="width:49%;background:#8a90a0"></div></div><span class="v">0.441</span></div>
+  <div class="bar"><span class="l">仅上下文基线</span><div class="tr"><div class="fi" style="width:98%;background:#2f6db5"></div></div><span class="v">0.880</span></div>
+  <div class="bar"><span class="l">纯文本（消融）</span><div class="tr"><div class="fi" style="width:94%;background:#5a8fc4"></div></div><span class="v">0.849</span></div>
+  <div class="bar"><span class="l">上下文 + 文本（最终方案）</span><div class="tr"><div class="fi" style="width:100%;background:#c8102e"></div></div><span class="v">0.899</span></div>
+</div>
+<h3>混淆矩阵（最终方案，阈值 0.58，测试集 189 条）</h3>
+<table style="width:70%"><thead><tr><th></th><th>预测：常规(0)</th><th>预测：重点(1)</th></tr></thead>
+<tbody><tr><th>真实：常规(0)（149 条）</th><td>146</td><td>3</td></tr>
+<tr><th>真实：重点(1)（40 条）</th><td>9</td><td>31</td></tr></tbody></table>
+<p>Precision = 31/(31+3) = 0.912；Recall = 31/(31+9) = 0.775；Macro-F1 = 0.899。正例 40 条命中 31 条、漏 9 条；负例 149 条误报 3 条。</p>
+<p><b>对照解读：</b>仅上下文基线已达到 0.880，说明「时段 + 标题长度 + 标点形式」本身携带有用信号（深度稿标题更长、更多冒号/问号）；文本特征带来 +0.019 的增量，但差异接近交叉验证波动（±0.026/±0.042），不能夸大成显著突破。纯文本 CV 0.914 但时间测试集跌至 0.849，说明跨时段泛化脆弱——这也是最终方案保留上下文特征的原因。上下文+文本的 CV 0.895±0.026 与测试 0.899 最接近，稳定性最好。</p>
+
+<h2>五、阈值取舍与业务代价</h2>
+<p>主阈值 0.58 由训练集 OOF 的 Macro-F1 最优点选定。岗位代价上，漏掉一条重点线索（没派记者）比多确认一条误报更贵：若设 FN : FP = 5 : 1，则代价最优点在 0.25 附近（Recall 0.900、Macro-F1 0.832）。下表为最终方案在测试集上的阈值扫描（仅用于讨论，不用于选阈值）：</p>
+<table class=""><thead><tr><th>阈值</th><th>Precision</th><th>Recall</th><th>Macro-F1</th><th>FN</th><th>FP</th><th>代价(5×FN+FP)</th></tr></thead><tbody><tr><td>0.2</td><td>0.5211</td><td>0.925</td><td>0.764</td><td>3.0</td><td>34.0</td><td>49.0</td></tr><tr><td>0.25</td><td>0.6429</td><td>0.9</td><td>0.8324</td><td>4.0</td><td>20.0</td><td>40.0</td></tr><tr><td>0.3</td><td>0.6731</td><td>0.875</td><td>0.842</td><td>5.0</td><td>17.0</td><td>42.0</td></tr><tr><td>0.35</td><td>0.7292</td><td>0.875</td><td>0.8667</td><td>5.0</td><td>13.0</td><td>38.0</td></tr><tr><td>0.4</td><td>0.7955</td><td>0.875</td><td>0.8929</td><td>5.0</td><td>9.0</td><td>34.0</td></tr><tr><td>0.45</td><td>0.875</td><td>0.875</td><td>0.9207</td><td>5.0</td><td>5.0</td><td>30.0</td></tr><tr><td>0.5</td><td>0.9143</td><td>0.8</td><td>0.9085</td><td>8.0</td><td>3.0</td><td>43.0</td></tr><tr><td>0.55</td><td>0.9118</td><td>0.775</td><td>0.8992</td><td>9.0</td><td>3.0</td><td>48.0</td></tr><tr><td>0.6</td><td>0.9394</td><td>0.775</td><td>0.9066</td><td>9.0</td><td>2.0</td><td>47.0</td></tr></tbody></table>
+<p class="small">当前上线阈值 0.58 偏保守（P 0.912、R 0.775）；编辑台可按周调整：重大新闻周（交易截止日、季后赛）下调到 0.40–0.45 提高召回，平时维持 0.58 控制复核量。</p>
+
+<h2>六、分组误差审计</h2>
+<table class=""><thead><tr><th>审计维度</th><th>子群体</th><th>样本数</th><th>正例</th><th>误报率</th><th>漏报率</th><th>Precision</th><th>Recall</th><th>Macro-F1</th></tr></thead><tbody><tr><td>署名来源 byline_type</td><td>AP</td><td>57</td><td>0</td><td>0.018</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.496</td></tr><tr><td>署名来源 byline_type</td><td>DataSkrive</td><td>33</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1.0</td></tr><tr><td>署名来源 byline_type</td><td>ESPN_news_services</td><td>5</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1.0</td></tr><tr><td>署名来源 byline_type</td><td>ESPN_staff</td><td>9</td><td>7</td><td>0.0</td><td>0.286</td><td>1.0</td><td>0.714</td><td>0.75</td></tr><tr><td>署名来源 byline_type</td><td>NBA_Insiders</td><td>9</td><td>9</td><td>0.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td>署名来源 byline_type</td><td>named_reporter</td><td>76</td><td>24</td><td>0.038</td><td>0.292</td><td>0.895</td><td>0.708</td><td>0.854</td></tr><tr><td>标题长度</td><td>短(&lt;=45)</td><td>7</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1.0</td></tr><tr><td>标题长度</td><td>中(46-70)</td><td>90</td><td>18</td><td>0.014</td><td>0.278</td><td>0.929</td><td>0.722</td><td>0.886</td></tr><tr><td>标题长度</td><td>长(&gt;70)</td><td>92</td><td>22</td><td>0.029</td><td>0.182</td><td>0.9</td><td>0.818</td><td>0.907</td></tr><tr><td>发布日类型</td><td>工作日</td><td>167</td><td>36</td><td>0.023</td><td>0.25</td><td>0.9</td><td>0.75</td><td>0.887</td></tr><tr><td>发布日类型</td><td>周末</td><td>22</td><td>4</td><td>0.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr></tbody></table>
+<p><b>发现：</b>① 漏报集中在<b>具名记者与 ESPN 员工</b>撰写的分析/人物/评论型深度稿（FN 28%–29%），模型对「为什么 / 盘点 / 人物故事」类标题召回弱；② AP 通讯社与 Data Skrive 自动稿几乎零误报（它们多为 recap/preview，文本模板明显）；③ 中等长度标题 FN 27.8%，长标题 18.2%；④ 周末样本仅 22 条（正例 4），统计不稳，不下结论。没有发现对某发布时段的系统性偏斜。</p>
+
+<h2>七、24 条错例与归因（测试 12 条 + 开发 OOF 12 条）</h2>
+<table class=""><thead><tr><th>数据</th><th>类型</th><th>真实稿件</th><th>模型概率</th><th>标题</th><th>归类错因</th></tr></thead><tbody><tr><td>test</td><td>漏报(FN)</td><td>story</td><td>0.5206</td><td>The seven most intriguing NBA players ahead of trade deadline, 2027 playoffs</td><td>评论/盘点型深度稿：缺少交易/签约/伤病等硬事件词，模型按资讯稿处理</td></tr><tr><td>test</td><td>漏报(FN)</td><td>story</td><td>0.2895</td><td>The biggest lesson from the Bucks&#x27; Gary Trent Jr. salary cap scandal</td><td>评论/盘点型深度稿：缺少交易/签约/伤病等硬事件词，模型按资讯稿处理</td></tr><tr><td>test</td><td>漏报(FN)</td><td>story</td><td>0.4745</td><td>Why Philly embraced LeBron -- and how it compares to L.A.</td><td>评论/盘点型深度稿：缺少交易/签约/伤病等硬事件词，模型按资讯稿处理</td></tr><tr><td>test</td><td>漏报(FN)</td><td>story</td><td>0.4733</td><td>Knicks-Spurs and the most memorable regular-season NBA Finals rematches</td><td>评论/盘点型深度稿：缺少交易/签约/伤病等硬事件词，模型按资讯稿处理</td></tr><tr><td>test</td><td>漏报(FN)</td><td>story</td><td>0.1373</td><td>What Karl-Anthony Towns&#x27; past can tell us about his Knicks future</td><td>评论/盘点型深度稿：缺少交易/签约/伤病等硬事件词，模型按资讯稿处理</td></tr><tr><td>test</td><td>漏报(FN)</td><td>story</td><td>0.1812</td><td>Luka Claus returns as Doncic surprises Lakers&#x27; arena staff with Christmas gift</td><td>人物/场外故事型深度稿：标题像花絮，文本特征未覆盖</td></tr><tr><td>test</td><td>误报(FP)</td><td>headlinenews</td><td>0.5879</td><td>Jenkins: Terminating Gary Trent Jr.&#x27;s contract was &#x27;best decision&#x27; for Bucks</td><td>快讯标题含调查/评论性词，被误判为深度稿</td></tr><tr><td>test</td><td>漏报(FN)</td><td>story</td><td>0.1132</td><td>Jarrett Allen turns back the clock with Chuck Taylor All Stars</td><td>人物/场外故事型深度稿：标题像花絮，文本特征未覆盖</td></tr><tr><td>test</td><td>漏报(FN)</td><td>story</td><td>0.4768</td><td>Anthony Davis-Draymond Green trade leads list of surprising NBA deals</td><td>分析型稿件：标题与快讯/前瞻高度相似，只靠标题分不开</td></tr><tr><td>test</td><td>误报(FP)</td><td>headlinenews</td><td>0.6407</td><td>Sources: Warriors land Anthony Davis, ship Draymond Green to Wizards</td><td>重磅交易快讯：标题句式与深度稿相似（含 Sources / 评价性词）</td></tr><tr><td>test</td><td>漏报(FN)</td><td>story</td><td>0.2119</td><td>Anthony Davis, Draymond Green blockbuster trade shocks the sports world</td><td>分析型稿件：标题与快讯/前瞻高度相似，只靠标题分不开</td></tr><tr><td>test</td><td>误报(FP)</td><td>headlinenews</td><td>0.6663</td><td>Feds: Damon Jones sought to replace Chauncey Billups as &#x27;face&#x27; of poker scheme</td><td>快讯标题含调查/评论性词，被误判为深度稿</td></tr><tr><td>train_oof</td><td>漏报(FN)</td><td>story</td><td>0.1971</td><td>Everything to know about upcoming NBA rookie contract extension decisions</td><td>分析型稿件：标题与快讯/前瞻高度相似，只靠标题分不开</td></tr><tr><td>train_oof</td><td>误报(FP)</td><td>headlinenews</td><td>0.9621</td><td>Bickerstaff: Gambling issues &#x27;scary&#x27; for NBA players, coaches</td><td>快讯标题含调查/评论性词，被误判为深度稿</td></tr><tr><td>train_oof</td><td>漏报(FN)</td><td>story</td><td>0.4908</td><td>Terry Rozier investigation shines spotlight on NBA trade protocols</td><td>分析型稿件：标题与快讯/前瞻高度相似，只靠标题分不开</td></tr><tr><td>train_oof</td><td>误报(FP)</td><td>headlinenews</td><td>0.9592</td><td>NCAA&#x27;s Charlie Baker: Players with NBA contracts not eligible</td><td>快讯标题较长且带分析性措辞</td></tr><tr><td>train_oof</td><td>误报(FP)</td><td>headlinenews</td><td>0.948</td><td>NBA execs: Kansas&#x27; Peterson, BYU&#x27;s Dybantsa top draft prospects</td><td>快讯标题含调查/评论性词，被误判为深度稿</td></tr><tr><td>train_oof</td><td>漏报(FN)</td><td>story</td><td>0.1329</td><td>Possible NBA Finals previews headline bumper slate on Disney+ in the Philippines</td><td>分析型稿件：标题与快讯/前瞻高度相似，只靠标题分不开</td></tr><tr><td>train_oof</td><td>误报(FP)</td><td>headlinenews</td><td>0.6369</td><td>Mexican prospect Karim Lopez declares for NBA draft</td><td>快讯标题较长且带分析性措辞</td></tr><tr><td>train_oof</td><td>漏报(FN)</td><td>story</td><td>0.5088</td><td>What NBA players, coaches and execs are saying about tanking</td><td>评论/盘点型深度稿：缺少交易/签约/伤病等硬事件词，模型按资讯稿处理</td></tr></tbody></table>
+<p class="small">归因要点：FN 多为「评论/盘点/人物型深度稿」（缺硬事件词）与「分析型交易/选秀稿」（句式与快讯相似）；FP 多为「带 Sources/Feds/调查词的快讯」与「重磅交易快讯」（标题句式像深度稿）。</p>
+
+<h2>八、20 条盲测（纯人工 vs 模型辅助）</h2>
+<p><b>协议：</b>测试集分层抽 20 条（10 正 10 负），匿名编号 B01–B20，隐去稿件类型与署名；执行人先独立判断并计时（工具记录每条时间戳），全部完成后再看模型建议（阈值 0.58），逐条记录是否改判。工具：<code>docs/blind_test_tool.html</code>（离线）。</p>
+<div class="box warn"><b>本章结果待本人执行后填入（重要）</b>：作业严禁伪造盲测记录。请打开 <code>docs/blind_test_tool.html</code> 用 10 分钟真实完成 20 条盲测，工具自动记录每条选择、用时与时间戳，并导出 <code>results/blind_test_record.csv</code>；随后运行 <code>python src/build_report.py</code>，本框与 PPT 第 9 页会自动更新为真实结果。下方为盲测样本与模型建议（先盲测，再看此表）。</div>
+<h3>盲测样本与模型建议</h3>
+<table class=""><thead><tr><th>编号</th><th>匿名标题</th><th>模型建议</th><th>模型概率</th></tr></thead><tbody><tr><td>B01</td><td>NBA Christmas Day: LeBron James, Victor Wembanyama headline top arrivals</td><td>重点线索</td><td>0.6219</td></tr><tr><td>B02</td><td>Luka Doncic drops 40 in his return from injury, leading Lakers past Rockets 131-113</td><td>常规流程</td><td>0.0845</td></tr><tr><td>B03</td><td>Los Angeles takes on Cleveland, aims to break 3-game slide</td><td>常规流程</td><td>0.1442</td></tr><tr><td>B04</td><td>NBA on Christmas Day: Key storylines, bold predictions, fantasy stats and more</td><td>重点线索</td><td>0.7337</td></tr><tr><td>B05</td><td>NBA Power Rankings: Where all 30 teams stand entering 2027, with Spurs at No. 1</td><td>重点线索</td><td>0.9428</td></tr><tr><td>B06</td><td>Knicks-Spurs and the most memorable regular-season NBA Finals rematches</td><td>常规流程</td><td>0.4733</td></tr><tr><td>B07</td><td>Warriors&#x27; Stephen Curry day-to-day with right knee bone bruise</td><td>常规流程</td><td>0.1092</td></tr><tr><td>B08</td><td>2026-27 NBA trade grades: Anthony Davis, Aaron Gordon and more</td><td>重点线索</td><td>0.9608</td></tr><tr><td>B09</td><td>LeBron James&#x27; triple-double leads the 76ers past the Kings 128-85</td><td>常规流程</td><td>0.1013</td></tr><tr><td>B10</td><td>Los Angeles and Memphis face off in conference matchup</td><td>常规流程</td><td>0.0746</td></tr><tr><td>B11</td><td>Milwaukee faces Atlanta, looks to end road losing streak</td><td>常规流程</td><td>0.1749</td></tr><tr><td>B12</td><td>What&#x27;s next for the Bucks after the NBA found them guilty of cap circumvention?</td><td>重点线索</td><td>0.9747</td></tr><tr><td>B13</td><td>NBA All-Value Team: 15 players wildly outperforming their deals</td><td>重点线索</td><td>0.9399</td></tr><tr><td>B14</td><td>Giannis Antetokounmpo, Bam Adebayo lead Heat to 12th straight home win, 119-107 over Kings</td><td>常规流程</td><td>0.0385</td></tr><tr><td>B15</td><td>FAQ: Everything we know about Vegas and Seattle expansion, plus NBA&#x27;s next steps</td><td>重点线索</td><td>0.947</td></tr><tr><td>B16</td><td>Sixers rule out Jaylen Brown (hamstring management) vs. Kings</td><td>常规流程</td><td>0.1264</td></tr><tr><td>B17</td><td>NBA trade tracker: Every deal of the 2026-27 season</td><td>重点线索</td><td>0.987</td></tr><tr><td>B18</td><td>Sources: DeMar DeRozan, Nuggets exploring split amid frustration over his role</td><td>常规流程</td><td>0.2294</td></tr><tr><td>B19</td><td>Thompson, Pistons to visit Giddey, Bulls</td><td>常规流程</td><td>0.107</td></tr><tr><td>B20</td><td>Anthony Davis traded from Wizards to Warriors: Answering the biggest questions</td><td>重点线索</td><td>0.7833</td></tr></tbody></table>
+
+<h2>九、边界反思</h2>
+<ul>
+<li><b>混杂因素未采：</b>记者资历与独家资源、当期热点撞车、版面与排期容量、球队市场大小、封面与视频素材、突发时效窗。这些都可能让同一标题被不同处理。</li>
+<li><b>采样偏差：</b>仅 ESPN 英文源、按搜索相关度返回（每查询约 100 条），非全量；12 月交易密集导致「交易类」样本偏多；被删/未推荐内容缺失。</li>
+<li><b>标签噪声：</b>同一事件常先发快讯（headlinenews）再发深度稿（story），两篇标题相似但标签不同；部分 story 实为轻量稿。</li>
+<li><b>相关性≠因果：</b>模型学的是历史编辑部的发稿习惯与标题句式，不能说明「加某个词就能成深度稿」。</li>
+<li><b>必须人工拍板的底线：</b>涉调查/争议稿件的事实核查与伦理隐私、重大交易/伤病的信息源级别、是否值得投入记者的商业判断、以及任何自动删稿/降权决定。</li>
+</ul>
+
+<h2>十、复现与文件清单</h2>
+<p><code>python src/train_eval.py</code> 复算本报告核心指标（种子 42）；<code>bash scripts/run_all.sh</code> 全流程；依赖见 <code>requirements.txt</code>。</p>
+<p class="small">关键文件：data/nba_news_dataset.csv；results/ladder_table.csv、confusion_matrix.csv、threshold_tradeoff.csv、group_audit.csv、error_cases_20_annotated.csv、blind_test_20.csv、top_features.csv、spot_check_30.csv；docs/blind_test_tool.html；classifier/nba-news-triage-v9.html。</p>
+
+<h3>最相关特征（逻辑回归系数）</h3>
+<table class=""><thead><tr><th>方向</th><th>特征</th><th>系数</th></tr></thead><tbody><tr><td>正向（偏重点线索）</td><td>txt::celtics</td><td>0.6371</td></tr><tr><td>正向（偏重点线索）</td><td>txt::luka doncic</td><td>0.6786</td></tr><tr><td>正向（偏重点线索）</td><td>txt::luka</td><td>0.6786</td></tr><tr><td>正向（偏重点线索）</td><td>txt::moments</td><td>0.6838</td></tr><tr><td>正向（偏重点线索）</td><td>txt::disney philippines</td><td>0.7118</td></tr><tr><td>正向（偏重点线索）</td><td>txt::philippines</td><td>0.7118</td></tr><tr><td>正向（偏重点线索）</td><td>ctx::has_question</td><td>0.7437</td></tr><tr><td>正向（偏重点线索）</td><td>txt::espn disney</td><td>0.7514</td></tr><tr><td>正向（偏重点线索）</td><td>txt::lottery</td><td>0.7555</td></tr><tr><td>正向（偏重点线索）</td><td>txt::finals</td><td>0.8234</td></tr><tr><td>负向（偏常规流程）</td><td>txt::stage</td><td>-0.434</td></tr><tr><td>负向（偏常规流程）</td><td>txt::cup group</td><td>-0.4347</td></tr><tr><td>负向（偏常规流程）</td><td>txt::jones</td><td>-0.4385</td></tr><tr><td>负向（偏常规流程）</td><td>txt::friday</td><td>-0.4444</td></tr><tr><td>负向（偏常规流程）</td><td>txt::friday nba</td><td>-0.4444</td></tr><tr><td>负向（偏常规流程）</td><td>txt::win</td><td>-0.461</td></tr><tr><td>负向（偏常规流程）</td><td>txt::injury</td><td>-0.4702</td></tr><tr><td>负向（偏常规流程）</td><td>txt::declares nba</td><td>-0.4737</td></tr><tr><td>负向（偏常规流程）</td><td>txt::declares</td><td>-0.4737</td></tr><tr><td>负向（偏常规流程）</td><td>txt::nuggets</td><td>-0.5447</td></tr></tbody></table>
+</body></html>
