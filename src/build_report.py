@@ -110,7 +110,7 @@ code {{ background: #f1f3f8; padding: 0 3px; border-radius: 3px; font-size: 9pt;
 </style></head><body>
 
 <h1>NBA 新闻线索分诊分类器 · 评测与审计报告</h1>
-<p class="sub">组号：<b>[填写组号]</b>　成员：<b>[填写姓名/学号]</b>（单人独立完成）　日期：2026-12-30　课程：《大数据与人工智能》分类器建模与评测</p>
+<p class="sub">组号：<b>[填写组号]</b>　成员：<b>魏翟（P251012364，25级新闻学4班）</b>（单人独立完成）　日期：2026-12-30　课程：《大数据与人工智能》分类器建模与评测</p>
 
 <div class="kpis">
   <div class="kpi"><b>759</b><span>有效样本（训练 570 / 测试 189）</span></div>
@@ -259,7 +259,7 @@ r = tb.text_frame.paragraphs[0].add_run(); r.text = "NBA 新闻线索分诊分�
 r.font.size = Pt(44); r.font.bold = True; r.font.color.rgb = WHITE; r.font.name = "Microsoft YaHei"
 tb2 = s.shapes.add_textbox(Inches(0.9), Inches(3.25), Inches(11.5), Inches(1.6))
 tf = tb2.text_frame
-for i, txt in enumerate(["从一句话线索到「重点报道 / 常规流程」的分诊模型", "759 条 ESPN 公开新闻 · 时间切分 · 三档阶梯对照 · 分组审计 · 20 条盲测", "组号 [填写] ｜ 成员 [填写姓名/学号] ｜ 2026-12-31"]):
+for i, txt in enumerate(["从一句话线索到「重点报道 / 常规流程」的分诊模型", "759 条 ESPN 公开新闻 · 时间切分 · 三档阶梯对照 · 分组审计 · 20 条盲测", "组号 [填写组号] ｜ 成员 魏翟（P251012364） ｜ 2026-12-31"]):
     p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
     r = p.add_run(); r.text = txt; r.font.size = Pt(19 if i == 0 else 15); r.font.color.rgb = RGBColor(0xD6, 0xDD, 0xEA); r.font.name = "Microsoft YaHei"
 

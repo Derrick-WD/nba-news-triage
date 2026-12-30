@@ -37,7 +37,7 @@ DATA_CARD = f"""# DATA_CARD.md（数据集说明卡）
 - **项目名称与组号**：NBA 新闻线索分诊分类器 · 组号：**[填写组号]**
 - **对标招聘岗位与决策场景**：体育资讯平台 NBA 频道「新闻编辑 / 内容运营」——线索到达编辑台时，判断这条线索应派记者做**深度稿/重点报道**，还是走**快讯 / 赛前前瞻 / 赛后战报**的常规流程。
 - **分析单元（一行代表什么）**：1 篇 ESPN NBA 新闻条目（标题 + 发布时间 + 署名 + 稿件类型）。
-- **样本量（清洗去重后）**：总计 **{S['total_valid']}** 条（单人组：[填写姓名代号]：{S['total_valid']} 条；训练/开发集 {S['train']} 条、锁死测试集 {S['test']} 条）。
+- **样本量（清洗去重后）**：总计 **{S['total_valid']}** 条（单人组：魏翟：{S['total_valid']} 条；训练/开发集 {S['train']} 条、锁死测试集 {S['test']} 条）。
 
 ## 2. 数据来源与采集时间窗
 - **公开来源平台与范围**：ESPN 公开搜索接口 `site.web.api.espn.com/apis/search/v2`，检索词 24 组（NBA / NBA trade / NBA injury / NBA draft / NBA playoffs / NBA rumors / NBA contract / NBA coach / NBA roster / NBA preview + Lakers、Warriors、Celtics、Knicks、Bucks、Nuggets、Thunder、Spurs、Suns、Mavericks、Heat、Bulls、Rockets、Timberwolves），仅保留 ESPN 站内板块归属 NBA 的图文条目；不含任何非公开或付费数据。

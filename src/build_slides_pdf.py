@@ -17,7 +17,7 @@ def slide(title, body, kicker=""):
     slides.append(f'<section class="slide">{f"<div class=k>{kicker}</div>" if kicker else ""}<h2>{title}</h2>{body}</section>')
 
 slide("NBA 新闻线索分诊分类器", """<div class="cover-sub">从一句话线索到「重点报道 / 常规流程」的分诊模型</div>
-<div class="cover-meta">759 条 ESPN 公开新闻 · 时间切分 · 三档阶梯对照 · 分组审计 · 20 条盲测<br>组号 [填写] ｜ 成员 [填写姓名/学号] ｜ 2026-12-31</div>""")
+<div class="cover-meta">759 条 ESPN 公开新闻 · 时间切分 · 三档阶梯对照 · 分组审计 · 20 条盲测<br>组号 [填写组号] ｜ 成员 魏翟（P251012364） ｜ 2026-12-31</div>""")
 
 slide("1｜岗位与任务：编辑台的分诊问题", """<ul>
 <li>对标岗位：体育资讯平台 NBA 频道 新闻编辑 / 内容运营</li>
