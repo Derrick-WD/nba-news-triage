@@ -92,7 +92,14 @@ bash scripts/run_all.sh
 
 ## 6. GitHub 协作留痕
 
-在 GitHub 创建空仓库（例如 `nba-news-triage`）后推送：
+**一键建仓 + 推送 + 建 5 个 Issue**（需 PAT，见下方权限说明）：
+
+```bash
+export GITHUB_TOKEN="<你的 PAT>"
+bash scripts/create_github_repo.sh nba-news-triage public
+```
+
+或手动在 GitHub 创建空仓库后推送：
 
 ```bash
 git remote add origin https://github.com/<你的账号>/nba-news-triage.git
@@ -104,6 +111,7 @@ bash scripts/create_github_issues.sh     # 按 docs/pr_notes/ 创建 5 个真实
 - 5 个 Issue 与 PR 描述稿在 `docs/pr_notes/`：数据集清洗、模型训练、审计与错例、盲测、答辩修订；每份均含**单人组 PR 自我复查与取舍理由**。
 - 为每个已推送的功能分支创建真实 PR，在描述中写 `Closes #N` 关联对应 Issue；答辩后（12-31 之后）按课堂真实意见开 `feature/post-defense-revision` 修订 PR 合入终版，并把链接填入学习通文本框。
 - 作业严禁伪造 PR 或评审意见，Issue #5 保留为答辩后填写模板。
+- **PAT 权限**：细粒度 token 需 `Administration=读写`（建仓）、`Contents=读写`、`Issues=读写`、`Pull requests=读写`、`Metadata=只读`；经典 token 勾选 `repo` 全权限即可。
 
 ## 7. 提交清单（学习通压缩包 `[组号]_NBA新闻分诊_分类器建模与评测.zip`）
 
