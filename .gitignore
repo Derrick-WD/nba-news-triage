@@ -14,3 +14,5 @@ blind_test_answer_key*
 
 # 盲测原始打分凭证含个人时间戳，仅随学习通提交包分发，不进公开仓库
 results/blind_test_record.csv
+# 未脱敏原始采集（含记者真名），不进入公开仓库
+data/raw_espn_articles.jsonl
